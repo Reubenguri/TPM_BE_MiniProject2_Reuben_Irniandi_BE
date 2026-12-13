@@ -1,0 +1,74 @@
+// prisma/schema.prisma — Desain database Hussfit (MySQL + Prisma, relasi 1:N)
+//
+// Pola kolom : <namaKolom> <Tipe> <@atribut...>
+//   Tipe?    → boleh kosong (NULL)        Tipe[] → daftar (sisi "Many")
+//   @        → atribut satu kolom          @@     → atribut seluruh model
+// Setelah mengubah file ini: npx prisma format → npm run prisma:migrate
+
+// 1. GENERATOR — membuat Prisma Client (dipakai lewat import di JavaScript)
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 2. DATASOURCE — koneksi database
+//    env("...") membaca .env, jadi kredensial tidak ikut ter-push ke GitHub.
+datasource db {
+  provider = "mysql"
+  url = env("DATABASE_URL")
+}
+
+// 3. ENUM — database HANYA menerima nilai yang terdaftar di sini.
+//    Nilai yang dikirim dari JavaScript harus berupa teks yang persis sama: "set", "repetisi", "menit".
+enum Unit {
+  set
+  repetisi
+  menit
+}
+
+// 4. CATEGORY — sisi "1"
+//    @unique        → nama kategori tidak boleh kembar (pelanggaran = error Prisma, tangani jadi 400)
+//    @updatedAt     → diisi otomatis oleh Prisma setiap kali data di-update
+//    Workout[]      → kolom VIRTUAL: tidak menjadi kolom di tabel MySQL,
+//                     hanya dipakai saat query dengan opsi include
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(30)
+  label       String   @db.VarChar(50)
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workouts    Workout[]
+}
+
+// 5. WORKOUT — sisi "N" (pemilik foreign key)
+//    name VarChar(50) → HARUS ≥ batas validasi (NAME_LIMITS max 50 di helpers.js),
+//                       jika lebih kecil, nama panjang lolos validasi tapi ditolak MySQL
+//    @db.Date         → simpan tanggal saja; kirim dari JS sebagai objek Date,
+//                       dan saat dibaca kembali tetap berupa Date (potong ke "YYYY-MM-DD" di frontend)
+//    categoryId       → kolom NYATA di tabel (foreign key)
+//    category         → kolom VIRTUAL untuk relasi:
+//                       fields     = kolom FK di model INI
+//                       references = kolom tujuan di model Category
+//                       onDelete: Restrict → kategori yang masih punya workout tidak bisa dihapus
+//                                            (cek dulu di controller agar bisa balas 400 yang jelas)
+//    @@index          → mempercepat filter workout per kategori
+model Workout {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(50)
+  intensity  Int
+  unit       Unit
+  date       DateTime @db.Date
+  calories   Int      @default(0)
+  categoryId Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([categoryId])
+}
+
+// CEK HASIL MIGRASI:
+//   npm run prisma:migrate (nama migrasi: init) → folder prisma/migrations/ terisi
+//   npm run prisma:studio → pastikan tabel Category & Workout muncul

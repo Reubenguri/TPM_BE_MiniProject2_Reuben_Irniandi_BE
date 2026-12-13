@@ -1,0 +1,517 @@
+/* =========================================================
+   Hussfit: A workout tracker
+   Pure CSS3 (tanpa library eksternal)
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --color-bg: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-text: #1b2030;
+  --color-muted: #5f6b85;
+  --color-border: #dfe4ef;
+
+  --color-primary: #ff5a1f;
+  --color-primary-dark: #e04810;
+  --color-primary-soft: #fff1ea;
+
+  --color-success: #128a4f;
+  --color-success-soft: #e7f7ef;
+  --color-error: #c62828;
+  --color-error-soft: #fdecec;
+
+  /* Warna badge per kategori */
+  --cat-dada: #e64980;
+  --cat-punggung: #4263eb;
+  --cat-kaki: #0ca678;
+  --cat-lengan: #f08c00;
+  --cat-kardio: #7048e8;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(20, 28, 50, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 28, 50, 0.08);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --transition: 160ms ease;
+}
+
+/* ---------- 2. Reset ringan ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 3. Layout ---------- */
+.container {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding-block: 1.5rem 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 880px) {
+  .layout {
+    grid-template-columns: minmax(320px, 400px) 1fr;
+  }
+
+  .form-card {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+/* ---------- 4. Header & footer ---------- */
+.app-header {
+  padding-block: 2rem 1.75rem;
+  color: #fff;
+  background: linear-gradient(135deg, #1b2030 0%, #2d3550 60%, #ff5a1f 140%);
+}
+
+.app-title {
+  font-size: clamp(1.6rem, 3vw + 1rem, 2.25rem);
+  letter-spacing: -0.02em;
+}
+
+.app-subtitle {
+  margin-top: 0.25rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.app-footer {
+  padding-block: 1rem;
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+/* ---------- 5. Card ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- 6. Form ---------- */
+.form-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.form-fieldset:disabled {
+  opacity: 0.65;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  background: #fbfcfe;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input::placeholder {
+  color: #9aa3b8;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.2);
+}
+
+.is-invalid,
+.is-invalid:focus {
+  border-color: var(--color-error);
+  background: var(--color-error-soft);
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.12);
+}
+
+.field-error {
+  min-height: 1.1em;
+  font-size: 0.82rem;
+  color: var(--color-error);
+}
+
+.form-card.is-editing {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft), var(--shadow-md);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------- 7. Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.65rem 1.1rem;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(255, 90, 31, 0.35);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  flex: 1;
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--color-border);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
+.btn--sm {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.btn--danger {
+  color: var(--color-error);
+  background: transparent;
+  border-color: #f3c4c4;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: var(--color-error-soft);
+}
+
+/* ---------- 8. Loading & status ---------- */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-sm);
+}
+
+.spinner {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2.5px solid rgba(255, 90, 31, 0.25);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.status {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  animation: fade-in 200ms ease;
+}
+
+.status--success {
+  color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.status--error {
+  color: var(--color-error);
+  background: var(--color-error-soft);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------- 9. Summary ---------- */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.summary-item {
+  padding: 0.8rem 1rem;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+
+.summary-item dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.summary-item dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.summary-item small {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+/* ---------- 10. Workout list ---------- */
+.empty-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--color-muted);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.workout-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.workout-list[aria-busy="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.workout-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-left: 5px solid var(--item-accent, var(--color-border));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.workout-item:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.workout-item.is-editing {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.workout-item[data-category="dada"] { --item-accent: var(--cat-dada); }
+.workout-item[data-category="punggung"] { --item-accent: var(--cat-punggung); }
+.workout-item[data-category="kaki"] { --item-accent: var(--cat-kaki); }
+.workout-item[data-category="lengan"] { --item-accent: var(--cat-lengan); }
+.workout-item[data-category="kardio"] { --item-accent: var(--cat-kardio); }
+
+.workout-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.workout-name {
+  font-size: 1.05rem;
+  word-break: break-word;
+}
+
+.workout-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.workout-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Badge kategori & status jadwal */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--item-accent, var(--color-muted));
+  border-radius: 999px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.tag--done { color: var(--color-success); }
+.tag--today { color: var(--color-primary-dark); }
+.tag--upcoming { color: var(--cat-punggung); }
+
+/* ---------- 11. Responsive kecil ---------- */
+@media (max-width: 520px) {
+  .card {
+    padding: 1.15rem;
+  }
+
+  .summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary-item:last-child {
+    grid-column: span 2;
+  }
+
+  .workout-item {
+    grid-template-columns: 1fr;
+  }
+
+  .workout-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hussfit: A workout tracker — log fitness dan jadwal latihan rutin." />
+  <title>Hussfit: A workout tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- ES Module: otomatis "defer", jadi DOM sudah siap saat app.js dijalankan -->
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1 class="app-title"><span aria-hidden="true">💪</span> Hussfit</h1>
+      <p class="app-subtitle">A workout tracker — Log Fitness &amp; Jadwal Latihan Rutin</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- ========== FORM INPUT LATIHAN ========== -->
+    <section class="card form-card" aria-labelledby="form-title">
+      <h2 id="form-title" class="card-title">Tambah Latihan</h2>
+
+      <form id="workout-form" novalidate>
+        <fieldset id="form-fieldset" class="form-fieldset">
+          <legend class="visually-hidden">Data latihan</legend>
+
+          <!-- Nama Latihan -->
+          <div class="form-group">
+            <label for="workout-name">Nama Latihan</label>
+            <input
+              type="text"
+              id="workout-name"
+              name="name"
+              placeholder="cth: Bench Press, Squat, Jogging"
+              maxlength="50"
+              autocomplete="off"
+              aria-describedby="error-name"
+            />
+            <p class="field-error" id="error-name" aria-live="polite"></p>
+          </div>
+
+          <!-- Target Otot / Kategori -->
+          <div class="form-group">
+            <label for="workout-category">Target Otot / Kategori</label>
+            <select id="workout-category" name="category" aria-describedby="error-category">
+              <option value="" selected disabled>— Pilih kategori —</option>
+              <option value="dada">Dada</option>
+              <option value="punggung">Punggung</option>
+              <option value="kaki">Kaki</option>
+              <option value="lengan">Lengan</option>
+              <option value="kardio">Kardio</option>
+            </select>
+            <p class="field-error" id="error-category" aria-live="polite"></p>
+          </div>
+
+          <!-- Intensitas + Satuan -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="workout-intensity">Intensitas</label>
+              <input
+                type="number"
+                id="workout-intensity"
+                name="intensity"
+                min="1"
+                max="1000"
+                step="1"
+                inputmode="numeric"
+                placeholder="cth: 4 atau 30"
+                aria-describedby="error-intensity"
+              />
+              <p class="field-error" id="error-intensity" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="workout-unit">Satuan</label>
+              <select id="workout-unit" name="unit" aria-describedby="error-unit">
+                <option value="set" selected>Set</option>
+                <option value="repetisi">Repetisi</option>
+                <option value="menit">Menit (durasi)</option>
+              </select>
+              <p class="field-error" id="error-unit" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Tanggal / Jadwal -->
+          <div class="form-group">
+            <label for="workout-date">Tanggal / Jadwal Latihan</label>
+            <input type="date" id="workout-date" name="date" aria-describedby="error-date" />
+            <p class="field-error" id="error-date" aria-live="polite"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn--primary">Simpan Latihan</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn--ghost" hidden>Batal Edit</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- Indikator async (Promise 1.5 detik) -->
+      <div id="loading-indicator" class="loading" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-text">Mengalkulasi Estimasi Kalori Terbakar &amp; Menyimpan ke Server...</span>
+      </div>
+
+      <!-- Pesan sukses / gagal -->
+      <div id="status-message" class="status" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- ========== LOG & JADWAL LATIHAN ========== -->
+    <section class="card list-card" aria-labelledby="list-title">
+      <h2 id="list-title" class="card-title">Log &amp; Jadwal Latihan</h2>
+
+      <dl class="summary">
+        <div class="summary-item">
+          <dt>Total Sesi</dt>
+          <dd id="stat-total">0</dd>
+        </div>
+        <div class="summary-item">
+          <dt>Total Kalori</dt>
+          <dd><span id="stat-calories">0</span> <small>kkal</small></dd>
+        </div>
+        <div class="summary-item">
+          <dt>Terjadwal</dt>
+          <dd id="stat-upcoming">0</dd>
+        </div>
+      </dl>
+
+      <p id="empty-state" class="empty-state">
+        Belum ada latihan. Tambahkan latihan pertamamu lewat form di samping.
+      </p>
+
+      <ul id="workout-list" class="workout-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <small>TPM BE Mini Project 1 — Reuben Irniandi (BE) · Vanilla JS ES Modules</small>
+    </div>
+  </footer>
+</body>
+</html>

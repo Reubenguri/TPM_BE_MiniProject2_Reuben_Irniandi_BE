@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment variables (JANGAN di-push — berisi kredensial database)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Workspace lokal aplikasi Postman (yang di-push cukup postman_collection.json)
+/.postman/
+/postman/
+/Hussfit API/
+/Hussfit Workout Tracker API — Mini Project 2/
+/TPM_Be_MiniProject2_Reuben_Irniandi_BE/
+
+# Catatan: folder prisma/migrations/, prisma/seed.js, dan postman_collection.json
+# SENGAJA tidak di-ignore karena wajib ikut di-push ke GitHub.
+
+# Instruksi lokal untuk Claude Code (tidak di-push)
+CLAUDE.md
